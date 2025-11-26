@@ -1,30 +1,16 @@
-import { useState, useEffect } from "react";
+import "./podcast.css";
 
-function App() {
-  const [posts, setPosts] = useState([]);
-
-  useEffect(() => {
-    async function loadPosts() {
-      try {
-        const res = await fetch("https://podcast-api.netlify.app/");
-        const data = await res.json();
-        setPosts(data);
-      } catch (error) {
-        console.error("Error fetching posts:", error);
-      }
-    }
-
-    loadPosts();
-  }, []); // runs once when App loads
-
+export default function PodcastCard({ title, image, description, seasons }) {
   return (
-    <div>
-      <h1>Posts</h1>
-      {posts.map((post) => (
-        <p key={post.id}>{post.title}</p>
-      ))}
+    <div className="podcast-card">
+      {image && <img src={image} alt={title} className="podcast-image" />}
+      <div className="podcast-info">
+        <h3 className="podcast-title">{title}</h3>
+        {description && (
+          <p className="podcast-description">{description.slice(0, 100)}…</p>
+        )}
+        {seasons && <p className="podcast-seasons">Seasons: {seasons}</p>}
+      </div>
     </div>
   );
 }
-
-export default App;
