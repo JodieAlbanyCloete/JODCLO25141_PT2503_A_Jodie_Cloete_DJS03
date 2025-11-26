@@ -4,18 +4,18 @@ import "./App.css";
 import PodcastCard from "./podcasts.jsx";
 
 function App() {
-  const [shows, setShows] = useState([]);
+  const [podcasts, setPodcasts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function loadShows() {
+    async function loadPodcasts() {
       try {
         const res = await fetch("https://podcast-api.netlify.app/");
         if (!res.ok) {
           throw new Error("Network response was not ok");
         }
         const data = await res.json();
-        setShows(data);
+        setPodcasts(data);
       } catch (err) {
         console.error("Failed to load podcasts:", err);
       } finally {
@@ -23,11 +23,11 @@ function App() {
       }
     }
 
-    loadShows();
+    loadPodcasts();
   }, []);
 
   if (loading) {
-    return <div>Loading shows…</div>;
+    return <div>Loading podcasts…</div>;
   }
 
   return (
@@ -40,13 +40,13 @@ function App() {
           gap: "1rem",
         }}
       >
-        {shows.map((show) => (
+        {podcasts.map((podcasts) => (
           <PodcastCard
-            key={show.id}
-            id={show.id}
-            title={show.title}
-            image={show.image}
-            description={show.description}
+            key={podcasts.id}
+            id={podcasts.id}
+            title={podcasts.title}
+            image={podcasts.image}
+            description={podcasts.description}
           />
         ))}
       </div>
