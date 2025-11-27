@@ -7,6 +7,17 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const DateUtils = {
+    format(dateStr) {
+      const date = new Date(dateStr);
+      return `Updated ${date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}`;
+    },
+  };
+
   useEffect(() => {
     async function loadData() {
       try {
@@ -44,7 +55,7 @@ export default function App() {
                   <img src={p.image} alt={p.title} className="podcast-image" />
                 )}
                 <p>{p.genres}</p>
-                <p>{p.updated}</p>
+                <p>{DateUtils.format(p.updated)}</p>
               </li>
             ))}
           </ul>
