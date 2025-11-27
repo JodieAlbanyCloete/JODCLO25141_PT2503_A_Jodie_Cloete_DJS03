@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./podcast.css";
+import Header from "Header.jsx";
 
 export default function App() {
   const [podcasts, setPodcasts] = useState([]);
@@ -27,24 +28,28 @@ export default function App() {
   }, []); // empty dependency array = run once
 
   return (
-    <main className="podcast-container">
-      {loading && <p>Loading podcasts…</p>}
-      {error && <p>Error: {error}</p>}
+    <>
+      <Header />
 
-      {!loading && !error && (
-        <ul className="podcast-list">
-          {podcasts.map((p) => (
-            <li className="podcast-item" key={p.id}>
-              <h3 className="podcast-title">{p.title}</h3>
-              {p.image && (
-                <img src={p.image} alt={p.title} className="podcast-image" />
-              )}
-              <p>{p.genres}</p>
-              <p>{p.updated}</p>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+      <main className="podcast-container">
+        {loading && <p>Loading podcasts…</p>}
+        {error && <p>Error: {error}</p>}
+
+        {!loading && !error && (
+          <ul className="podcast-list">
+            {podcasts.map((p) => (
+              <li className="podcast-item" key={p.id}>
+                <h3 className="podcast-title">{p.title}</h3>
+                {p.image && (
+                  <img src={p.image} alt={p.title} className="podcast-image" />
+                )}
+                <p>{p.genres}</p>
+                <p>{p.updated}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </>
   );
 }
