@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import Header from "./Header.jsx";
 import "./podcast.css";
-import Header from "Header.jsx";
 
 export default function App() {
   const [podcasts, setPodcasts] = useState([]);
