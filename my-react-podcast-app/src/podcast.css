@@ -1,41 +1,39 @@
-.podcast-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
-  background-color: #c8a2c8;
+body {
+  background-color: red;
 }
 
-.podcast-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.podcast-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.podcast-info {
+.podcast-container {
+  max-width: 600px;
+  margin: 2rem auto;
   padding: 1rem;
+  font-family: Arial, sans-serif;
 }
 
-.podcast-title {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.2rem;
-  color: #0c0c0c;
+.loading {
+  color: #777;
+  font-style: italic;
 }
 
-.podcast-description {
-  font-size: 0.9rem;
-  color: #070707;
-  margin: 0 0 0.5rem 0;
+.error {
+  color: red;
+  font-weight: bold;
 }
 
-.podcast-seasons {
-  font-size: 0.9rem;
-  color: #888;
+.podcast-list {
+  list-style: none;
+  padding: 0;
   margin: 0;
+}
+
+.podcast-item {
+  background: #f7f7f7;
+  padding: 1rem;
+  margin-bottom: 0.7rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.podcast-item:hover {
+  background: #e8dbff;
+  cursor: pointer;
 }
