@@ -39,9 +39,8 @@ export default function App() {
               {p.image && (
                 <img src={p.image} alt={p.title} className="podcast-image" />
               )}
-              <p>{p.description.slice(0, 50)}</p>
-              {p.genres}
-              {p.date}
+              <p>{p.genres}</p>
+              <p>{p.updated}</p>
             </li>
           ))}
         </ul>
