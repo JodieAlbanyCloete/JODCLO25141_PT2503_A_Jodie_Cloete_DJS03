@@ -35,7 +35,13 @@ export default function App() {
         <ul className="podcast-list">
           {podcasts.map((p) => (
             <li className="podcast-item" key={p.id}>
-              {p.title}
+              <h3 className="podcast-title">{p.title}</h3>
+              {p.image && (
+                <img src={p.image} alt={p.title} className="podcast-image" />
+              )}
+              <p>{p.description.slice(0, 50)}</p>
+              {p.genres}
+              {p.date}
             </li>
           ))}
         </ul>
