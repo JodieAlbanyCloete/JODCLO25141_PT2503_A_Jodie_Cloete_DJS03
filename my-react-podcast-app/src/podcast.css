@@ -55,6 +55,7 @@ h3 {
   text-align: center;
   color: #341539;
   font-weight: bold;
+  min-height: 2.5rem;
 }
 
 .podcast-card p {
@@ -63,4 +64,19 @@ h3 {
   margin: 0.3rem 0 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.podcast-seasons {
+  border: solid #341539;
+  padding: 0.5rem;
+  text-align: center;
+  border-radius: 0.5rem;
+}
+
+.podcast-genres {
+  color: red;
+}
+
+.podcast-dates {
+  background-color: red;
 }

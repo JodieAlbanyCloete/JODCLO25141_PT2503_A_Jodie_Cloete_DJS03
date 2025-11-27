@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "./Header.jsx";
 import "./podcast.css";
+import "./header.css";
 
 export default function App() {
   const [podcasts, setPodcasts] = useState([]);
@@ -54,7 +55,8 @@ export default function App() {
                 {p.image && (
                   <img src={p.image} alt={p.title} className="podcast-image" />
                 )}
-                <p>{p.genres}</p>
+                <p className="podcast-seasons">{p.seasons}</p>
+                <p classsName="podcast-genres">{p.genres}</p>
                 <p>{DateUtils.format(p.updated)}</p>
               </li>
             ))}
